@@ -1,0 +1,20 @@
+.transacciones-container {
+  text-align: center;
+  padding: 2rem;
+}
+
+select, input {
+  margin: 10px;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  background-color: #646cff;
+  color: white;
+  cursor: pointer;
+}

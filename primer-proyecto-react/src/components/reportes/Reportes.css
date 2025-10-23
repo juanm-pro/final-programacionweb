@@ -1,0 +1,13 @@
+.reportes-container {
+  text-align: center;
+  padding: 2rem;
+}
+
+.reporte-card {
+  background: white;
+  width: 300px;
+  margin: 0 auto;
+  padding: 1rem;
+  border-radius: 10px;
+  color: #333;
+}

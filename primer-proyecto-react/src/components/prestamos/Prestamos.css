@@ -1,0 +1,18 @@
+.prestamos-container {
+  text-align: center;
+  padding: 2rem;
+}
+
+input {
+  margin: 10px;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.resultado {
+  background: #f0f0f0;
+  margin-top: 20px;
+  padding: 1rem;
+  border-radius: 8px;
+}

@@ -1,0 +1,19 @@
+.cuentas-container {
+  text-align: center;
+  padding: 2rem;
+}
+
+table {
+  margin: 0 auto;
+  border-collapse: collapse;
+  width: 80%;
+  background: white;
+  color: #333;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 10px;
+}
