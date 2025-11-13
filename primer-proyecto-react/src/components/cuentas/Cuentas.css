@@ -1,19 +1,27 @@
 .cuentas-container {
-  text-align: center;
+  background-color: var(--color-blanco);
   padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
 }
 
-table {
-  margin: 0 auto;
+.cuentas-container table {
+  width: 100%;
   border-collapse: collapse;
-  width: 80%;
-  background: white;
-  color: #333;
-  border-radius: 10px;
-  overflow: hidden;
+  margin-top: 1rem;
 }
 
-th, td {
-  border: 1px solid #ccc;
-  padding: 10px;
+.cuentas-container th,
+.cuentas-container td {
+  border-bottom: 1px solid #ddd;
+  padding: 0.8rem;
+}
+
+.cuentas-container th {
+  background-color: var(--color-principal);
+  color: white;
+}
+
+.cuentas-container tr:hover {
+  background-color: #f0f4ff;
 }

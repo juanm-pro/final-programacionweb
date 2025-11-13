@@ -1,52 +1,54 @@
-import { useState } from "react";
-import "./prestamos.css";
+import React, { useState } from "react";
+import axios from "axios";
 
 function Prestamos() {
   const [monto, setMonto] = useState("");
   const [plazo, setPlazo] = useState("");
-  const [solicitud, setSolicitud] = useState(null);
+  const [cuenta, setCuenta] = useState("");
+  const usuario = JSON.parse(localStorage.getItem("usuario"));
 
-  const solicitarPrestamo = () => {
-    if (!monto || !plazo) {
-      alert("Completa todos los campos");
-      return;
+  const solicitarPrestamo = async (e) => {
+    e.preventDefault();
+    try {
+      await axios.post("http://localhost:3000/api/prestamos/solicitar", {
+        usuario_id: usuario.id,
+        monto,
+        plazo,
+        cuenta_numero: cuenta,
+      });
+      alert("Préstamo acreditado a la cuenta");
+    } catch {
+      alert("Error al solicitar préstamo");
     }
-    setSolicitud({
-      monto,
-      plazo,
-      estado: "Pendiente de aprobación",
-      fecha: new Date().toLocaleDateString(),
-    });
   };
 
   return (
-    <div className="prestamos-container">
-      <h1>Solicitud de Préstamos</h1>
-      <input
-        type="number"
-        placeholder="Monto"
-        value={monto}
-        onChange={(e) => setMonto(e.target.value)}
-      />
-      <input
-        type="text"
-        placeholder="Plazo en meses"
-        value={plazo}
-        onChange={(e) => setPlazo(e.target.value)}
-      />
-      <button onClick={solicitarPrestamo}>Solicitar</button>
-
-      {solicitud && (
-        <div className="resultado">
-          <h3>Solicitud enviada</h3>
-          <p>Monto: ${solicitud.monto}</p>
-          <p>Plazo: {solicitud.plazo} meses</p>
-          <p>Estado: {solicitud.estado}</p>
-          <p>Fecha: {solicitud.fecha}</p>
-        </div>
-      )}
+    <div>
+      <h2>Solicitar préstamo</h2>
+      <form onSubmit={solicitarPrestamo}>
+        <input
+          type="text"
+          placeholder="Cuenta destino"
+          value={cuenta}
+          onChange={(e) => setCuenta(e.target.value)}
+        />
+        <input
+          type="number"
+          placeholder="Monto"
+          value={monto}
+          onChange={(e) => setMonto(e.target.value)}
+        />
+        <input
+          type="text"
+          placeholder="Plazo (ej: 12 meses)"
+          value={plazo}
+          onChange={(e) => setPlazo(e.target.value)}
+        />
+        <button type="submit">Solicitar</button>
+      </form>
     </div>
   );
 }
 
 export default Prestamos;
+

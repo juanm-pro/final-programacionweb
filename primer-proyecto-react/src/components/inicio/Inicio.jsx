@@ -1,22 +1,32 @@
-import { useNavigate, useLocation } from "react-router-dom";
-import "./inicio.css";
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import "./Inicio.css";
 
 function Inicio() {
   const navigate = useNavigate();
-  const location = useLocation();
-  const nombre = location.state || "Usuario";
+  const usuario = JSON.parse(localStorage.getItem("usuario"));
 
   return (
     <div className="inicio-container">
-      <h1>Bienvenido, {nombre}</h1>
+      <h1>Bienvenido, {usuario?.nombre}</h1>
       <div className="menu">
-        <button onClick={() => navigate("/cuentas")}>Ver Cuentas</button>
+        <button onClick={() => navigate("/cuentas")}>Ver cuentas</button>
         <button onClick={() => navigate("/transacciones")}>Transacciones</button>
-        <button onClick={() => navigate("/prestamos")}>Préstamos</button>
-        <button onClick={() => navigate("/reportes")}>Reportes</button>
+        <button onClick={() => navigate("/prestamos")}>Solicitar préstamo</button>
+        <button onClick={() => navigate("/reportes")}>Ver reportes</button>
+        <button
+          style={{ background: "red" }}
+          onClick={() => {
+            localStorage.removeItem("usuario");
+            navigate("/");
+          }}
+        >
+          Cerrar sesión
+        </button>
       </div>
     </div>
   );
 }
 
 export default Inicio;
+

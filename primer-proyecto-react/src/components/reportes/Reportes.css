@@ -1,13 +1,16 @@
 .reportes-container {
   text-align: center;
-  padding: 2rem;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
 }
 
-.reporte-card {
-  background: white;
-  width: 300px;
-  margin: 0 auto;
-  padding: 1rem;
-  border-radius: 10px;
-  color: #333;
+.reportes-info {
+  font-size: 20px;
+  margin-top: 20px;
 }
+
+.reportes-info p {
+  margin: 10px 0;
+}
+
